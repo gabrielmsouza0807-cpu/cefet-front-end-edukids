@@ -1,0 +1,82 @@
+@keyframes piscando {
+  from { opacity: 1.0; }   
+  to   { opacity: 0.7; }   
+}
+
+@keyframes girando {
+  from {
+    transform: rotate(36deg);
+  }
+  to {
+    transform: rotate(-36deg);
+  }
+}
+
+@keyframes scala {
+  from {scale: 100%;}
+  to   {scale: 130%;}
+}
+
+@keyframes flutuando {
+  from { transform: translateY(0px);    }
+  to   { transform: translateY(-70px); }
+}
+
+#controles ul {
+  list-style-type: none;
+  padding: 0;
+  transform: translateX(-80%);
+}
+
+#controles ul:hover {
+  transform: translateX(0);
+}
+
+/* Exercício 1: Criar uma transição para quando o mouse estiver em cima dos
+ * botões play/stop (para que o elemento se revele lentamente)
+ */
+#controles ul {
+  transition: 0.5s linear;
+}
+
+/*
+ * Exercício 2: Você deve implementar uma metáfora visual para cada um dos 4
+ * estados dos animais. Algumas *sugestões*:
+ *   - com-fome: animal piscando (opacidade variando)
+ *   - satisfeito: uma borda verde no animal e o animal fica girando de alegria
+ *   - foi-incomodado: animal fica pulsando (grande/pequeno) e com uma borda
+ *   - atacando: animal dá um salto e cresce, com uma borda vermelha
+ *
+ * O tempo que um animal fica em cada situação é:
+ *   - com-fome: pelo menos 4 segundos
+ *   - satisfeito: 1 segundo
+ *   - foi-incomodado: 1 segundo
+ *   - atacando: 1 segundo
+ */
+.com-fome {
+  animation: piscando 4s linear infinite alternate;
+}
+
+.satisfeito {
+  border: 13px solid green;
+  animation: girando 1.5s linear infinite alternate;
+}
+
+.foi-incomodado {
+  border: 13px solid;
+  animation: scala 1.5s linear infinite;
+}
+
+.atacando {
+  border: 13px solid red;
+  animation:  flutuando 1.5s linear infinite, scala 1s linear infinite;
+}
+
+
+/* Desafio 2: para efeito 3D, precisa
+ * configurar o perspective do pai do .animal 
+ *
+ */
+.container-animal {
+
+}
